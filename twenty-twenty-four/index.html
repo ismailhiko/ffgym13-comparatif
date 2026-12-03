@@ -44,7 +44,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 .skip-link.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute!important;width:1px;word-wrap:normal!important;word-break:normal!important}.skip-link.screen-reader-text:focus{background-color:#eee;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}
 
 </style>
-<link href="../ressources/wp-content/mu-plugins/assets/demo.css" id="ffgym-poc-css" media="all" rel="stylesheet"/>
+<link href="../ressources/wp-content/mu-plugins/assets/demo.css?v=palette-selector" id="ffgym-poc-css" media="all" rel="stylesheet"/>
 
 
 <style class="wp-fonts-local">
@@ -68,6 +68,27 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <details class="poc-mobile"><summary>Menu</summary><nav aria-label="Navigation mobile"><a href="#disciplines">Disciplines</a><a href="#competitions">Agenda et résultats</a><a href="#actualites">Actualités</a><a href="#clubs">Trouver un club</a></nav></details>
 </div>
 </header>
+<div class="poc-colors" data-palette-picker="" hidden="">
+<div class="poc-frame">
+<fieldset class="poc-colors-inner">
+<legend>Couleurs de la maquette</legend>
+<div class="poc-color-options">
+<label class="poc-color-option">
+<input checked="checked" name="poc-palette" type="radio" value="original"/>
+<span><i aria-hidden="true" style="--swatch:#543669"></i>Prune</span>
+</label>
+<label class="poc-color-option">
+<input name="poc-palette" type="radio" value="encre"/>
+<span><i aria-hidden="true" style="--swatch:#274977"></i>Bleu encre</span>
+</label>
+<label class="poc-color-option">
+<input name="poc-palette" type="radio" value="ocre"/>
+<span><i aria-hidden="true" style="--swatch:#8c510f"></i>Ocre</span>
+</label>
+</div>
+</fieldset>
+</div>
+</div>
 <main class="wp-block-group is-layout-flow wp-block-group-is-layout-flow" id="site-content"> <section aria-labelledby="poc-title" class="poc-hero">
 <div class="poc-frame poc-hero-inner">
 <div class="poc-hero-copy">
@@ -153,7 +174,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </main> <footer class="poc-footer"><div class="poc-frame poc-footer-inner"><div><strong>FFGym 13</strong><p>Comité départemental de gymnastique des Bouches-du-Rhône</p></div><a href="../comparer/index.html">← Revenir au comparateur</a></div></footer>
 </div></div>
 
-<script data-wp-strategy="defer" defer="" id="ffgym-poc-js" src="../ressources/wp-content/mu-plugins/assets/demo.js"></script>
+<script data-wp-strategy="defer" defer="" id="ffgym-poc-js" src="../ressources/wp-content/mu-plugins/assets/demo.js?v=palette-selector"></script>
 
 
 </body>

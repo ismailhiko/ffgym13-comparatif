@@ -9,6 +9,8 @@ GitHub Pages publie les fichiers statiques de la branche `main` à la racine du 
 3. Ajouter ce même identifiant à la liste des thèmes acceptés par le service de vote et à la contrainte de la base via une migration avant de publier la carte. Conserver les anciens identifiants si des réponses ont été enregistrées.
 4. Vérifier la navigation depuis le comparateur et le formulaire sur ordinateur et mobile. Pousser la mise à jour sur `main`, puis attendre la fin du déploiement Pages.
 
+Chaque maquette affiche trois palettes. Les listes, noms et échantillons sont définis dans `poc/preview-kit/views/sections.php`, et les couleurs dans `poc/preview-kit/assets/demo.css`. Le sélecteur conserve la préférence par thème dans ce navigateur. Le formulaire de vote conserve le choix du thème seul.
+
 ## Service de vote
 
 L’attribut `data-vote-endpoint` du formulaire indique l’URL publique de dépôt. La page envoie un POST JSON avec `theme`, `voterId`, `givenName`, `familyName` et une `note` facultative de 750 caractères maximum. Elle confirme le vote après une réponse 2xx contenant `{"ok":true}`.
