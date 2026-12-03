@@ -4,6 +4,12 @@
   const selection = document.querySelector("#selection");
   const givenName = form.elements.givenName;
   const familyName = form.elements.familyName;
+  const appearance = document.querySelector("#vote-appearance");
+  const palette = form.elements.palette;
+  const layout = form.elements.layout;
+  const variants = JSON.parse(document.querySelector("#vote-variants").textContent);
+  const linked = new URLSearchParams(location.search);
+  let currentTheme;
   const notes = document.querySelector("#notes");
   const status = document.querySelector("#statut");
   const submit = form.querySelector("button");
@@ -42,11 +48,36 @@
     status.dataset.state = state;
   }
 
+  function setVariants(select, items, key, requested) {
+    const allowed = value => items.some(([id]) => id === value);
+    const stored = readStored(key);
+    select.replaceChildren(...items.map(([id, label]) => new Option(label, id)));
+    if (allowed(requested)) select.value = requested;
+    else if (allowed(stored)) select.value = stored;
+  }
+
+  function showVariants(theme) {
+    const group = Object.hasOwn(variants, theme) ? variants[theme] : null;
+    appearance.hidden = !group;
+    palette.disabled = layout.disabled = busy || !group;
+    if (!group || currentTheme === theme) return;
+    currentTheme = theme;
+    const fromPreview = linked.get("theme") === theme;
+    setVariants(palette, group.palettes, "ffgym13-palette-" + group.skin, fromPreview ? linked.get("palette") : null);
+    setVariants(layout, group.layouts, "ffgym13-layout-" + group.skin, fromPreview ? linked.get("layout") : null);
+    if (fromPreview) {
+      remember("ffgym13-palette-" + group.skin, palette.value);
+      remember("ffgym13-layout-" + group.skin, layout.value);
+      linked.delete("theme");
+    }
+  }
+
   function updateSelection() {
     const active = choices.find((choice) => choice.checked);
     selection.textContent = active
       ? `Thème choisi : ${active.dataset.themeLabel}`
       : "Aucun thème sélectionné.";
+    showVariants(active?.value);
     submit.disabled = busy || !active;
     submit.textContent = busy
       ? "Envoi du vote…"
@@ -62,7 +93,7 @@
     return active;
   }
 
-  const preference = readStored(preferenceKey);
+  const preference = linked.get("theme") || readStored(preferenceKey);
   const previous = choices.find(
     (choice) => choice.value === preference || choice.dataset.themeLabel === preference
   );
@@ -74,6 +105,12 @@
       setStatus();
       const active = updateSelection();
       if (active) remember(preferenceKey, active.value);
+    });
+  }
+  for (const field of [palette, layout]) {
+    field.addEventListener("change", () => {
+      if (currentTheme) remember("ffgym13-" + field.name + "-" + variants[currentTheme].skin, field.value);
+      setStatus();
     });
   }
   for (const field of [givenName, familyName, notes]) {
@@ -107,6 +144,7 @@
       return;
     }
 
+    const version = { palette: palette.value, layout: layout.value };
     const restoreFocus = document.activeElement === submit;
     busy = true;
     updateSelection();
@@ -120,14 +158,14 @@
         headers: { "Content-Type": "application/json" },
         credentials: "omit",
         signal: controller.signal,
-        body: JSON.stringify({ ...person, theme: active.value, ...(note ? { note } : {}), voterId }),
+        body: JSON.stringify({ ...person, ...version, theme: active.value, ...(note ? { note } : {}), voterId }),
       });
       const result = await response.json();
       if (response.status === 409 && result.code === "duplicate_vote") {
         setStatus(result.message, "error");
         return;
       }
-      if (response.status === 400 && result.code === "invalid_name") {
+      if (response.status === 400 && ["invalid_name", "invalid_variant"].includes(result.code)) {
         setStatus(result.message, "error");
         return;
       }

@@ -100,7 +100,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 .skip-link.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute!important;width:1px;word-wrap:normal!important;word-break:normal!important}.skip-link.screen-reader-text:focus{background-color:#eee;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}
 
 </style>
-<link href="../ressources/wp-content/mu-plugins/assets/demo.css?v=palette-selector" id="ffgym-poc-css" media="all" rel="stylesheet"/>
+<link href="../ressources/wp-content/mu-plugins/assets/demo.css?v=layout-options" id="ffgym-poc-css" media="all" rel="stylesheet"/>
 <link href="../ressources/wp-content/themes/ollie/style.css" id="ollie-css" media="all" rel="stylesheet"/>
 
 
@@ -125,7 +125,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <details class="poc-mobile"><summary>Menu</summary><nav aria-label="Navigation mobile"><a href="#disciplines">Disciplines</a><a href="#competitions">Agenda et résultats</a><a href="#actualites">Actualités</a><a href="#clubs">Trouver un club</a></nav></details>
 </div>
 </header>
-<div class="poc-colors" data-palette-picker="" hidden="">
+<div class="poc-colors" data-preview-options="" data-theme-slug="ollie" hidden="">
 <div class="poc-frame">
 <fieldset class="poc-colors-inner">
 <legend>Couleurs de la maquette</legend>
@@ -144,6 +144,24 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </label>
 </div>
 </fieldset>
+<fieldset class="poc-colors-inner">
+<legend>Mise en page</legend>
+<div class="poc-color-options">
+<label class="poc-color-option">
+<input checked="checked" name="poc-layout" type="radio" value="original"/>
+<span>Accueil en cartes</span>
+</label>
+<label class="poc-color-option">
+<input name="poc-layout" type="radio" value="agenda"/>
+<span>Agenda à la une</span>
+</label>
+<label class="poc-color-option">
+<input name="poc-layout" type="radio" value="clubs"/>
+<span>Accès aux clubs</span>
+</label>
+</div>
+</fieldset>
+<a class="poc-use-version" href="../comparer/index.html#choix">Choisir cette version</a>
 </div>
 </div>
 <main class="wp-block-group is-layout-flow wp-block-group-is-layout-flow" id="site-content"> <section aria-labelledby="poc-title" class="poc-hero">
@@ -157,6 +175,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </div>
 </div>
 <div class="poc-hero-picture"><img alt="Gymnaste en suspension aux anneaux" decoding="async" fetchpriority="high" src="../ressources/wp-content/mu-plugins/assets/hero.webp"/></div>
+<a class="poc-featured-event" href="#competitions"><small>15–17 janvier 2027 · Istres</small><strong>Open Gym 13</strong><span>Voir l’agenda</span></a>
 </div>
 </section>
 <div class="poc-quick"><div class="poc-frame poc-quick-inner">
@@ -231,7 +250,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </main> <footer class="poc-footer"><div class="poc-frame poc-footer-inner"><div><strong>FFGym 13</strong><p>Comité départemental de gymnastique des Bouches-du-Rhône</p></div><a href="../comparer/index.html">← Revenir au comparateur</a></div></footer>
 </div></div>
 
-<script data-wp-strategy="defer" defer="" id="ffgym-poc-js" src="../ressources/wp-content/mu-plugins/assets/demo.js?v=palette-selector"></script>
+<script data-wp-strategy="defer" defer="" id="ffgym-poc-js" src="../ressources/wp-content/mu-plugins/assets/demo.js?v=layout-options"></script>
 
 
 </body>

@@ -9,11 +9,11 @@ GitHub Pages publie les fichiers statiques de la branche `main` à la racine du 
 3. Ajouter ce même identifiant à la liste des thèmes acceptés par le service de vote et à la contrainte de la base via une migration avant de publier la carte. Conserver les anciens identifiants si des réponses ont été enregistrées.
 4. Vérifier la navigation depuis le comparateur et le formulaire sur ordinateur et mobile. Pousser la mise à jour sur `main`, puis attendre la fin du déploiement Pages.
 
-Chaque maquette affiche trois palettes. Les listes, noms et échantillons sont définis dans `poc/preview-kit/views/sections.php`, et les couleurs dans `poc/preview-kit/assets/demo.css`. Le sélecteur conserve la préférence par thème dans ce navigateur. Le formulaire de vote conserve le choix du thème seul.
+Les trois palettes et les trois mises en page de chaque maquette sont définies dans `poc/preview-kit/variants.json`. Le sélecteur conserve les préférences par thème dans ce navigateur et le lien « Choisir cette version » préremplit le formulaire. Reporter tout changement d’identifiant dans la configuration du formulaire et dans la liste des variantes acceptées par le service de vote.
 
 ## Service de vote
 
-L’attribut `data-vote-endpoint` du formulaire indique l’URL publique de dépôt. La page envoie un POST JSON avec `theme`, `voterId`, `givenName`, `familyName` et une `note` facultative de 750 caractères maximum. Elle confirme le vote après une réponse 2xx contenant `{"ok":true}`.
+L’attribut `data-vote-endpoint` du formulaire indique l’URL publique de dépôt. La page envoie un POST JSON avec `theme`, `palette`, `layout`, `voterId`, `givenName`, `familyName` et une `note` facultative de 750 caractères maximum. Elle confirme le vote après une réponse 2xx contenant `{"ok":true}`.
 
 Le navigateur conserve un identifiant aléatoire pour que le même profil puisse remplacer son vote. L’API doit permettre l’origine `https://ismailhiko.github.io` pour la requête CORS `OPTIONS` et le POST JSON, puis imposer une réponse par prénom et nom normalisés. Le même navigateur peut modifier son choix. Un autre navigateur reçoit un conflit HTTP 409 pour le même nom. Les résultats se consultent dans les paramètres de **FFGym 13 · Collecte des votes**, base privée **DB**, table **votes**.
 

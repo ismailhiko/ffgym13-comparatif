@@ -7,8 +7,9 @@
 <meta content="noindex,nofollow" name="robots"/>
 <meta content="#172663" name="theme-color"/>
 <title>Choix du thème · FFGym 13</title>
-<link href="presentation.css?v=vote-nominatif" rel="stylesheet"/>
-<script defer="" src="presentation.js?v=vote-nominatif"></script>
+<link href="presentation.css?v=vote-variantes" rel="stylesheet"/>
+<script defer="" src="presentation.js?v=vote-variantes"></script>
+<script type="application/json" id="vote-variants">{"twenty-twenty-five":{"skin":"institution","palettes":[["original","Bleu fédéral","#144c93"],["sauge","Vert sauge","#2d5a45"],["bordeaux","Bordeaux","#8a294d"]],"layouts":[["original","Vitrine du Comité"],["journal","Journal du Comité"],["clubs","Accès aux clubs"]]},"ollie":{"skin":"accueil","palettes":[["original","Lilas","#4f31a2"],["azur","Bleu azur","#155c98"],["framboise","Framboise","#9d275d"]],"layouts":[["original","Accueil en cartes"],["agenda","Agenda à la une"],["clubs","Accès aux clubs"]]},"matchday":{"skin":"sport","palettes":[["original","Cuivre","#ff9b67"],["cyan","Cyan électrique","#56d5e8"],["anis","Vert anis","#cced76"]],"layouts":[["original","Affiche sportive"],["journal","Magazine sportif"],["clubs","Accès aux clubs"]]},"extendable":{"skin":"reseau","palettes":[["original","Vert pin","#0c5d54"],["outremer","Bleu outremer","#2e4e9f"],["argile","Terre cuite","#a04c30"]],"layouts":[["original","Réseau des clubs"],["agenda","Agenda à la une"],["journal","Journal du Comité"]]},"blocksy":{"skin":"action","palettes":[["original","Bleu électrique","#95b9ff"],["corail","Corail","#ff9a87"],["emeraude","Émeraude","#74dfb4"]],"layouts":[["original","Accueil en diagonale"],["agenda","Agenda à la une"],["clubs","Accès aux clubs"]]},"twenty-twenty-four":{"skin":"journal","palettes":[["original","Prune","#543669"],["encre","Bleu encre","#274977"],["ocre","Ocre","#8c510f"]],"layouts":[["original","Édition magazine"],["clubs","Accès aux clubs"],["agenda","Agenda à la une"]]}}</script>
 </head>
 <body>
 <header class="top">
@@ -36,12 +37,12 @@
 <section aria-labelledby="gallery-title" class="shell gallery" id="apercus">
 <div class="gallery-head">
 <h2 id="gallery-title">Six propositions</h2>
-<p>Ouvrez une maquette pour essayer ses trois palettes de couleurs.</p>
+<p>Ouvrez une maquette pour essayer ses couleurs et ses mises en page.</p>
 </div>
 <div class="proposals">
 <article class="proposal direction-editorial">
 <a aria-label="Ouvrir l’aperçu Twenty Twenty-Five" class="preview" href="../twenty-twenty-five/index.html">
-<img alt="" height="600" src="assets/twenty-twenty-five.webp?v=palette-selector" width="960"/>
+<img alt="" height="600" src="assets/twenty-twenty-five.webp?v=layout-options" width="960"/>
 <span aria-hidden="true" class="open-icon">↗</span>
 </a>
 <div class="card-content">
@@ -56,7 +57,7 @@
 </article>
 <article class="proposal direction-modular">
 <a aria-label="Ouvrir l’aperçu Ollie" class="preview" href="../ollie/index.html">
-<img alt="" height="600" src="assets/ollie.webp?v=palette-selector" width="960"/>
+<img alt="" height="600" src="assets/ollie.webp?v=layout-options" width="960"/>
 <span aria-hidden="true" class="open-icon">↗</span>
 </a>
 <div class="card-content">
@@ -71,7 +72,7 @@
 </article>
 <article class="proposal direction-sports">
 <a aria-label="Ouvrir l’aperçu Matchday" class="preview" href="../matchday/index.html">
-<img alt="" height="600" src="assets/matchday.webp?v=palette-selector" width="960"/>
+<img alt="" height="600" src="assets/matchday.webp?v=layout-options" width="960"/>
 <span aria-hidden="true" class="open-icon">↗</span>
 </a>
 <div class="card-content">
@@ -86,7 +87,7 @@
 </article>
 <article class="proposal direction-reseau">
 <a aria-label="Ouvrir l’aperçu Extendable" class="preview" href="../extendable/index.html">
-<img alt="" height="637" src="assets/extendable.webp?v=palette-selector" width="1008"/>
+<img alt="" height="637" src="assets/extendable.webp?v=layout-options" width="1008"/>
 <span aria-hidden="true" class="open-icon">↗</span>
 </a>
 <div class="card-content">
@@ -100,7 +101,7 @@
 </div>
 </article><article class="proposal direction-action">
 <a aria-label="Ouvrir l’aperçu Blocksy" class="preview" href="../blocksy/index.html">
-<img alt="" height="637" src="assets/blocksy.webp?v=palette-selector" width="1008"/>
+<img alt="" height="637" src="assets/blocksy.webp?v=layout-options" width="1008"/>
 <span aria-hidden="true" class="open-icon">↗</span>
 </a>
 <div class="card-content">
@@ -114,7 +115,7 @@
 </div>
 </article><article class="proposal direction-journal">
 <a aria-label="Ouvrir l’aperçu Twenty Twenty-Four" class="preview" href="../twenty-twenty-four/index.html">
-<img alt="" height="637" src="assets/twenty-twenty-four.webp?v=palette-selector" width="1008"/>
+<img alt="" height="637" src="assets/twenty-twenty-four.webp?v=layout-options" width="1008"/>
 <span aria-hidden="true" class="open-icon">↗</span>
 </a>
 <div class="card-content">
@@ -132,10 +133,14 @@
 <div class="opinion-intro">
 <p class="eyebrow">Choix du Comité</p>
 <h2 id="choice-title">Quelle est votre préférence ?</h2>
-<p>Choisissez un thème et indiquez votre prénom et votre nom. Vous pouvez modifier votre choix depuis le navigateur utilisé pour votre premier vote.</p>
+<p>Choisissez un thème, une palette et une mise en page, puis indiquez votre prénom et votre nom. Vous pouvez modifier votre choix depuis le navigateur utilisé pour votre premier vote.</p>
 </div>
 <form class="feedback" data-vote-endpoint="https://ffgym13-vote-maquettes.ismailhiko.chatgpt.site/vote" id="choix">
 <p aria-live="polite" class="selected" id="selection">Aucun thème sélectionné.</p>
+<div class="voter-names" id="vote-appearance" hidden>
+<div><label for="vote-palette">Palette de couleurs</label><select id="vote-palette" name="palette" required></select></div>
+<div><label for="vote-layout">Mise en page</label><select id="vote-layout" name="layout" required></select></div>
+</div>
 <div class="voter-names">
 <div><label for="given-name">Prénom</label>
 <input id="given-name" name="givenName" autocomplete="given-name" maxlength="80" required type="text"></div>

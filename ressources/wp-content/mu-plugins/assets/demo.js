@@ -1,30 +1,64 @@
 (() => {
     const preview = document.querySelector('.poc');
-    const picker = preview?.querySelector('[data-palette-picker]');
-    if (picker) {
-        const choices = [...picker.querySelectorAll('input[type="radio"]')];
+    const options = preview?.querySelector('[data-preview-options]');
+    if (options) {
         const skin = [...preview.classList].find(name => name.startsWith('poc-'));
-        const key = 'ffgym13-palette-' + skin;
-        const apply = value => { preview.dataset.palette = value; };
-        try {
-            const previous = choices.find(choice => choice.value === localStorage.getItem(key));
-            if (previous) previous.checked = true;
-        } catch {
-            // The picker still works without local storage.
+        const main = preview.querySelector('#site-content');
+        const sections = [...main.querySelectorAll(':scope > section[id]')];
+        const initialOrder = sections.map(section => section.id);
+        const priorities = {
+            journal: ['actualites', 'disciplines', 'competitions', 'clubs'],
+            clubs: ['clubs', 'disciplines', 'competitions', 'actualites'],
+            agenda: ['competitions', 'actualites', 'disciplines', 'clubs'],
+        };
+        const voteLink = options.querySelector('.poc-use-version');
+        const voteUrl = new URL(voteLink.getAttribute('href'), location.href);
+
+        function updateLink() {
+            voteUrl.searchParams.set('theme', options.dataset.themeSlug);
+            voteUrl.searchParams.set('palette', preview.dataset.palette || 'original');
+            voteUrl.searchParams.set('layout', preview.dataset.layout || 'original');
+            voteLink.href = voteUrl.href;
         }
-        apply(choices.find(choice => choice.checked).value);
-        picker.hidden = false;
-        for (const choice of choices) {
-            choice.addEventListener('change', () => {
-                if (!choice.checked) return;
+
+        function bindChoice(name, apply) {
+            const choices = [...options.querySelectorAll('[name="poc-' + name + '"]')];
+            const key = 'ffgym13-' + name + '-' + skin;
+            try {
+                const stored = localStorage.getItem(key);
+                const previous = choices.find(choice => choice.value === stored);
+                if (previous) previous.checked = true;
+            } catch {
+                // All variants remain usable without local storage.
+            }
+            function select(choice) {
+                preview.dataset[name] = choice.value;
                 apply(choice.value);
-                try {
-                    localStorage.setItem(key, choice.value);
-                } catch {
-                    // This palette remains selected for the current page.
-                }
-            });
+                updateLink();
+            }
+            select(choices.find(choice => choice.checked));
+            for (const choice of choices) {
+                choice.addEventListener('change', () => {
+                    if (!choice.checked) return;
+                    select(choice);
+                    try {
+                        localStorage.setItem(key, choice.value);
+                    } catch {
+                        // The selection remains active until you leave the page.
+                    }
+                });
+            }
         }
+
+        bindChoice('palette', () => {});
+        bindChoice('layout', layout => {
+            const order = priorities[layout] || initialOrder;
+            for (const id of order) {
+                const section = sections.find(item => item.id === id);
+                if (section) main.append(section);
+            }
+        });
+        options.hidden = false;
     }
 
     const filter = document.querySelector('#poc-ville');
