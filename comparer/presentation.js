@@ -2,12 +2,13 @@
   const form = document.querySelector("#choix");
   const choices = [...form.elements.theme];
   const selection = document.querySelector("#selection");
+  const givenName = form.elements.givenName;
+  const familyName = form.elements.familyName;
   const notes = document.querySelector("#notes");
   const status = document.querySelector("#statut");
   const submit = form.querySelector("button");
   const prefix = "ffgym13-comparatif-";
   const preferenceKey = prefix + "theme";
-  const savedThemeKey = prefix + "vote-enregistre";
   const voterKey = prefix + "votant";
   const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   let busy = false;
@@ -49,12 +50,14 @@
     submit.disabled = busy || !active;
     submit.textContent = busy
       ? "Envoi du vote…"
-      : readStored(savedThemeKey) ? "Modifier mon vote" : "Envoyer mon vote";
+      : "Enregistrer mon choix";
     for (const choice of choices) {
       choice.disabled = busy;
       choice.closest("[data-choice]").querySelector("span").textContent =
         choice.checked ? "Thème choisi" : "Choisir ce thème";
     }
+    givenName.disabled = busy;
+    familyName.disabled = busy;
     notes.disabled = busy;
     return active;
   }
@@ -64,10 +67,7 @@
     (choice) => choice.value === preference || choice.dataset.themeLabel === preference
   );
   if (previous) previous.checked = true;
-  const initial = updateSelection();
-  if (initial && readStored(savedThemeKey) === initial.value) {
-    setStatus(`Votre vote pour ${initial.dataset.themeLabel} est enregistré.`, "success");
-  }
+  updateSelection();
 
   for (const choice of choices) {
     choice.addEventListener("change", () => {
@@ -76,7 +76,9 @@
       if (active) remember(preferenceKey, active.value);
     });
   }
-  notes.addEventListener("input", () => setStatus());
+  for (const field of [givenName, familyName, notes]) {
+    field.addEventListener("input", () => setStatus());
+  }
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -84,6 +86,12 @@
     const active = updateSelection();
     if (!active) return;
 
+    const person = { givenName: givenName.value.trim(), familyName: familyName.value.trim() };
+    if (!person.givenName || !person.familyName) {
+      setStatus("Indiquez votre prénom et votre nom.", "error");
+      (!person.givenName ? givenName : familyName).focus();
+      return;
+    }
     const note = notes.value.trim();
     if (note.length > notes.maxLength) {
       setStatus("Votre remarque doit contenir 750 caractères maximum.", "error");
@@ -112,12 +120,20 @@
         headers: { "Content-Type": "application/json" },
         credentials: "omit",
         signal: controller.signal,
-        body: JSON.stringify({ theme: active.value, ...(note ? { note } : {}), voterId }),
+        body: JSON.stringify({ ...person, theme: active.value, ...(note ? { note } : {}), voterId }),
       });
-      if (!response.ok || (await response.json()).ok !== true) {
+      const result = await response.json();
+      if (response.status === 409 && result.code === "duplicate_vote") {
+        setStatus(result.message, "error");
+        return;
+      }
+      if (response.status === 400 && result.code === "invalid_name") {
+        setStatus(result.message, "error");
+        return;
+      }
+      if (!response.ok || result.ok !== true) {
         throw new Error("Vote non confirmé");
       }
-      remember(savedThemeKey, active.value);
       setStatus(`Votre vote pour ${active.dataset.themeLabel} a bien été enregistré.`, "success");
     } catch {
       setStatus("Impossible de confirmer l’enregistrement de votre vote. Réessayez dans quelques instants.", "error");

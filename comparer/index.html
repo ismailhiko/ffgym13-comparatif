@@ -7,8 +7,8 @@
 <meta content="noindex,nofollow" name="robots"/>
 <meta content="#172663" name="theme-color"/>
 <title>Choix du thème · FFGym 13</title>
-<link href="presentation.css" rel="stylesheet"/>
-<script defer="" src="presentation.js"></script>
+<link href="presentation.css?v=vote-nominatif" rel="stylesheet"/>
+<script defer="" src="presentation.js?v=vote-nominatif"></script>
 </head>
 <body>
 <header class="top">
@@ -132,10 +132,17 @@
 <div class="opinion-intro">
 <p class="eyebrow">Choix du Comité</p>
 <h2 id="choice-title">Quelle est votre préférence ?</h2>
-<p>Choisissez un thème et envoyez votre vote au Comité. Vous pouvez le modifier en revenant sur cette page avec le même navigateur.</p>
+<p>Choisissez un thème et indiquez votre prénom et votre nom. Vous pouvez modifier votre choix depuis le navigateur utilisé pour votre premier vote.</p>
 </div>
 <form class="feedback" data-vote-endpoint="https://ffgym13-vote-maquettes.ismailhiko.chatgpt.site/vote" id="choix">
 <p aria-live="polite" class="selected" id="selection">Aucun thème sélectionné.</p>
+<div class="voter-names">
+<div><label for="given-name">Prénom</label>
+<input id="given-name" name="givenName" autocomplete="given-name" maxlength="80" required type="text"></div>
+<div><label for="family-name">Nom</label>
+<input id="family-name" name="familyName" autocomplete="family-name" maxlength="80" required type="text"></div>
+</div>
+<p class="feedback-hint">Ces informations servent au dépouillement et à éviter les doublons. Elles restent visibles uniquement par l’organisateur autorisé.</p>
 <label for="notes">Votre remarque <span>(facultative)</span></label>
 <textarea aria-describedby="note-aide" id="notes" maxlength="750" placeholder="Par exemple, une rubrique à mettre davantage en avant." rows="3"></textarea>
 <p class="feedback-hint" id="note-aide">750 caractères maximum. Évitez les noms et coordonnées dans votre remarque.</p>
