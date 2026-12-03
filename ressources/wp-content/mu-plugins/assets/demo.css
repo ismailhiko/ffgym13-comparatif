@@ -125,6 +125,42 @@
 .poc-sport :is(a,select,summary):focus-visible { outline-color:#ffc09e; }
 .poc-sport .poc-review a:focus-visible { outline-color:#0279ba; }
 
+.poc-reseau { --ink:#0c3341; --strong:#0d635d; --quiet:#39606a; --wash:#e4f2ee; --line:#badbd3; --button:#0c5d54; --radius:10px; --heading:var(--wp--preset--font-family--system-font,system-ui); }
+.poc-reseau .poc-hero { background:#e4f2ee; }
+.poc-reseau .poc-hero-inner { grid-template-columns:1fr 1.15fr; min-height:490px; }
+.poc-reseau .poc-hero-picture { margin:30px 0; border-radius:8px; overflow:hidden; }
+.poc-reseau .poc-hero-copy { padding-right:4vw; }
+.poc-reseau .poc-quick { background:#0c514c; color:white; --quiet:#d9f4ed; --line:#598780; }
+.poc-reseau .poc-clubs { background:#f2f8f6; }
+.poc-reseau .poc-directory { border-width:2px; }
+
+.poc-action { --ink:#122542; --quiet:#415877; --strong:#1548a5; --wash:#ebf3ff; --line:#cad9ee; --button:#1548a5; --radius:8px; --heading:var(--theme-font-family,system-ui); }
+.poc-action .poc-hero { background:#0e1930; --strong:#c6ddff; --quiet:#e3ecff; --ink:white; --button:#95b9ff; --button-ink:#102947; }
+.poc-action .poc-hero-inner { grid-template-columns:1fr 1.22fr; min-height:470px; }
+.poc-action .poc-hero-picture { clip-path:polygon(11% 0,100% 0,100% 100%,0 100%); }
+.poc-action h1 { font-size:clamp(3.2rem,6.6vw,6.25rem); }
+.poc-action .poc-quick { border-bottom:3px solid #274faa; }
+.poc-action .poc-card { border-top:4px solid #4878d0; }
+.poc-action :is(a,select,summary):focus-visible { outline-color:#b4d2ff; }
+.poc-action .poc-review a:focus-visible { outline-color:#1548a5; }
+
+.poc-journal { --ink:#282748; --quiet:#565471; --strong:#55396b; --wash:#f3eef7; --line:#dcd4e5; --button:#543669; --radius:1px; --heading:var(--wp--preset--font-family--cardo,Georgia,serif); font-family:var(--wp--preset--font-family--inter,system-ui); }
+.poc-journal .poc-hero { background:#faf7fd; }
+.poc-journal .poc-hero-inner { display:flex; flex-direction:column; min-height:0; }
+.poc-journal .poc-hero-copy { text-align:center; padding:36px 0 25px; width:100%; }
+.poc-journal h1 { font-size:clamp(2.85rem,5.25vw,5.1rem); line-height:1; }
+.poc-journal .poc-lead { margin-inline:auto; max-width:62ch; }
+.poc-journal .poc-actions { justify-content:center; margin-top:1rem; }
+.poc-journal .poc-hero-picture { aspect-ratio:3.3/1; margin:0 0 26px; }
+.poc-journal .poc-hero-picture img { object-position:50% 45%; }
+.poc-journal .poc-news { border-top:0; }
+
+@media (max-width:700px) {
+    .poc-reseau .poc-hero-inner, .poc-action .poc-hero-inner { grid-template-columns:minmax(0,1fr); min-height:0; }
+    .poc-reseau .poc-hero-picture, .poc-action .poc-hero-picture { margin:0 0 18px; clip-path:none; }
+    .poc-journal .poc-hero-picture { aspect-ratio:16/10; }
+}
+
 @media (max-width:880px) {
     .poc-nav { gap:14px; }
     .poc-header-inner { gap:15px; }

@@ -228,6 +228,7 @@ h3 a:hover { text-decoration: underline; text-underline-offset: .12em; }
   font-weight: 700;
 }
 .choice:hover, .choice:has(input:checked) { background: #eaf0ff; border-color: #9daedb; }
+.choice:has(input:disabled) { cursor: wait; }
 .choice input { margin: 0; width: 1rem; height: 1rem; accent-color: var(--blue); }
 
 .opinion {
@@ -267,7 +268,10 @@ h3 a:hover { text-decoration: underline; text-underline-offset: .12em; }
 }
 .button:hover:enabled { background: var(--ink); }
 .button:disabled { color: #485878; background: #d2dcee; border-color: #b6c3e1; cursor: default; }
-#statut { color: var(--slate); font-size: .84rem; }
+.feedback-hint { color: var(--slate); font-size: .82rem; }
+#statut { color: var(--slate); font-size: .9rem; }
+#statut[data-state="success"] { color: #17613f; font-weight: 650; }
+#statut[data-state="error"] { color: #922b3b; font-weight: 650; }
 .footer { border-top: 1px solid var(--line); color: var(--slate); }
 .footer-layout { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; padding-block: 1.25rem; font-size: .86rem; }
 
